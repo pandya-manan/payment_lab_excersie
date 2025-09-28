@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>UPI Payment</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Override for UPI page look */
+    body {
+      background: #e0f2ff;
+    }
+    .upi-card {
+      text-align: center;
+    }
+    .upi-logo {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+    .merchant {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .amount {
+      font-size: 24px;
+      color: #0d6efd;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container upi-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Google_Pay_Logo.svg/512px-Google_Pay_Logo.svg.png" 
+         class="upi-logo" alt="GPay">
+    <div class="merchant">Secure Notes Premium</div>
+    <div class="amount">₹199.00</div>
+    <form id="upiForm">
+      <input id="upiId" placeholder="Enter UPI ID (e.g. user@upi)" required>
+      <button>Pay with UPI</button>
+    </form>
+  </div>
+<script>
+const params = new URLSearchParams(location.search);
+const paymentId = params.get("paymentId");
+
+document.getElementById("upiForm").onsubmit = async e => {
+  e.preventDefault();
+  const token = localStorage.getItem("jwt");
+  if (!token) { alert("Login expired, please login again."); return; }
+  const upiId = document.getElementById("upiId").value;
+  const resp = await fetch(`/api/payments/upi/confirm?paymentId=${paymentId}&upiId=${upiId}`, {
+    method: "POST",
+    headers: { "Authorization": "Bearer " + token }
+  });
+  const j = await resp.json();
+  alert(j.message);
+  window.location.href = "/dashboard.html";
+};
+</script>
+</body>
+</html>

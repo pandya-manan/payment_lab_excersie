@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Verify OTP</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Verify OTP</h2>
+    <form id="verForm">
+      <input id="email" placeholder="Email" required>
+      <input id="otp" placeholder="Enter OTP" required>
+      <button>Verify</button>
+    </form>
+    <a href="login.html">Go to Login</a>
+  </div>
+<script>
+document.getElementById("verForm").onsubmit = async e => {
+  e.preventDefault();
+  const resp = await fetch("/api/auth/verify", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      email: document.getElementById("email").value,
+      otp: document.getElementById("otp").value
+    })
+  });
+  alert(await resp.text());
+};
+</script>
+</body>
+</html>

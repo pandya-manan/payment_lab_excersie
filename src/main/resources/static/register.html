@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Register</h2>
+    <form id="regForm">
+      <input id="email" placeholder="Email" required>
+      <input id="pwd" type="password" placeholder="Password" required>
+      <button>Register</button>
+    </form>
+    <p style="text-align:center;">Check server console for OTP → <a href="verify.html">Verify</a></p>
+  </div>
+<script>
+document.getElementById("regForm").onsubmit = async e => {
+  e.preventDefault();
+  const resp = await fetch("/api/auth/register", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      email: document.getElementById("email").value,
+      password: document.getElementById("pwd").value
+    })
+  });
+  alert(await resp.text());
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Dashboard</h2>
+    <button id="buyBtn">Buy Premium (₹199)</button>
+  </div>
+<script>
+document.getElementById("buyBtn").onclick = async () => {
+  const token = localStorage.getItem("jwt");
+  if (!token) { alert("Please login first"); return; }
+  const resp = await fetch("/api/payments/upi/start?amount=199", {
+    method: "POST",
+    headers: { "Authorization": "Bearer " + token }
+  });
+  if (!resp.ok) {
+    alert("Error starting payment: " + resp.status);
+    return;
+  }
+  const j = await resp.json();
+  window.location.href = j.upiPage;
+};
+</script>
+</body>
+</html>
